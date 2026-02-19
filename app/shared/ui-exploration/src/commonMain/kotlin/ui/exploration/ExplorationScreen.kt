@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -200,7 +201,7 @@ fun ExplorationScreen(
                 scrollBehavior = scrollBehavior,
             )
         },
-        contentWindowInsets = windowInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+        contentWindowInsets = WindowInsets(0),
     ) { topBarPadding ->
         val horizontalPadding = currentWindowAdaptiveInfo1().windowSizeClass.paneHorizontalPadding
         val horizontalContentPadding =
@@ -225,6 +226,7 @@ fun ExplorationScreen(
                 .widthIn(max = 1300.dp)
                 .padding(topBarPadding)
                 .fillMaxSize()
+                .navigationBarsPadding()
                 .ifNotNullThen(scrollBehavior) {
                     nestedScroll(it.nestedScrollConnection)
                 },
